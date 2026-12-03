@@ -104,6 +104,7 @@ public class ReportHelper {
             List<LinkedHashMap<String, Object>> reportSheet = (List<LinkedHashMap<String, Object>>) sheetInfo.get("report");
             LinkedHashMap<String, Integer> header = (LinkedHashMap<String, Integer>) sheetInfo.get("header");
             ExcelUtil.addSheet(workbook, sheetName, header, reportSheet, null, null);
+            workbook.getSheetAt(workbook.getNumberOfSheets() - 1).createFreezePane(0, 1);
             List<Map<String, Object>> patch = (List<Map<String, Object>>) sheetInfo.get("patch");
             if(patch != null) {
                 ExcelUtil.addPatch(workbook, sheetName, patch);
@@ -133,6 +134,7 @@ public class ReportHelper {
             List<LinkedHashMap<String, Object>> reportSheet = (List<LinkedHashMap<String, Object>>) sheetInfo.get("report");
             LinkedHashMap<String, Integer> header = (LinkedHashMap<String, Integer>) sheetInfo.get("header");
             ExcelUtil.addSheet2(workbook, sheetName, header, reportSheet, null, null, excelMap);
+            workbook.getSheetAt(workbook.getNumberOfSheets() - 1).createFreezePane(0, 1);
             List<Map<String, Object>> patch = (List<Map<String, Object>>) sheetInfo.get("patch");
             if(patch != null) {
                 ExcelUtil.addPatch(workbook, sheetName, patch);
@@ -163,6 +165,7 @@ public class ReportHelper {
             LinkedHashMap<String, Integer> header = (LinkedHashMap<String, Integer>) sheetInfo.get("header");
             Map<String, Object> excelMap = sheetInfo.containsKey("excel_map") && sheetInfo.get("excel_map") != null ? (Map<String, Object>) sheetInfo.get("excel_map") : null;
             ExcelUtil.addSheet2(workbook, sheetName, header, reportSheet, null, null, excelMap);
+            workbook.getSheetAt(workbook.getNumberOfSheets() - 1).createFreezePane(0, 1);
             List<Map<String, Object>> patch = (List<Map<String, Object>>) sheetInfo.get("patch");
             if(patch != null) {
                 ExcelUtil.addPatch(workbook, sheetName, patch);
